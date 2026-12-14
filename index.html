@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plato service — автосервис и автоэлектрика в Алматы</title>
+<meta name="description" content="Plato service — автосервис в микрорайоне Сайран, Алматы: компьютерная диагностика, автосигнализации, климат и автозвук. Рейтинг 4,8 в 2ГИС, ежедневно 09:00–20:00.">
+<link rel="canonical" href="https://pro100site.github.io/plato-service/">
+<meta property="og:type" content="business.business">
+<meta property="og:site_name" content="Plato service">
+<meta property="og:title" content="Plato service — автосервис и автоэлектрика в Алматы">
+<meta property="og:description" content="Диагностика, автосигнализации, климат и автозвук. Микрорайон Сайран, 17 · ежедневно 09:00–20:00 · 4,8 в 2ГИС.">
+<meta property="og:url" content="https://pro100site.github.io/plato-service/">
+<meta property="og:image" content="https://pro100site.github.io/plato-service/img/og-cover.jpg">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta property="og:locale" content="ru_KZ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14181B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314181B'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='26' font-weight='bold' fill='%23F2EEE7' text-anchor='middle'%3EPS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;600;700&family=Instrument+Sans:wght@400;500;600&family=Martian+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root{
+  --paper:#F2EEE7; --paper-2:#E8E2D8; --card:#FBF9F5;
+  --ink:#14181B; --ink-soft:#4C5257; --ink-mute:#7C8287;
+  --ox:#7A1F2B; --ox-deep:#4E131B; --sign:#E8B33A;
+  --line:rgba(20,24,27,.14); --line-strong:rgba(20,24,27,.34);
+  --r:14px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:16.5px; line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Gabarito','Instrument Sans',sans-serif;font-weight:700;line-height:1.03;letter-spacing:-.02em;margin:0}
+p{margin:0}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 20px}
+svg.ico{width:16px;height:16px;flex:0 0 16px;display:block}
+.mono{font-family:'Martian Mono','JetBrains Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--ox);font-weight:600}
+.eyebrow::before{content:"";width:7px;height:7px;background:var(--ox);border-radius:50%}
+
+/* ── header ─────────────────────────────────────────── */
+.top{position:sticky;top:0;z-index:40;background:rgba(242,238,231,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mono-mark{width:38px;height:38px;flex:0 0 38px;border-radius:9px;background:var(--ink);color:var(--paper);
+  display:flex;align-items:center;justify-content:center;font-family:'Gabarito',sans-serif;font-weight:700;font-size:17px;letter-spacing:-.04em}
+.brand-txt{min-width:0}
+.brand-name{font-family:'Gabarito',sans-serif;font-weight:700;font-size:16.5px;line-height:1.15;white-space:nowrap}
+.brand-sub{display:none;font-size:11px;color:var(--ink-mute);letter-spacing:.02em}
+.top-phone{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-strong);border-radius:999px;
+  padding:9px 14px;font-weight:600;font-size:14px;white-space:nowrap;min-height:44px}
+.top-phone svg{width:15px;height:15px;flex:0 0 15px;color:var(--ox)}
+.top-status{display:none;align-items:center;gap:7px;font-size:12.5px;color:var(--ink-soft)}
+.dot-live{width:7px;height:7px;border-radius:50%;background:#2E8B57}
+
+/* ── hero ───────────────────────────────────────────── */
+.hero{padding:26px 0 8px}
+.hero-grid{display:grid;gap:26px}
+.hero-chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-strong);border-radius:999px;
+  padding:7px 13px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-family:'Martian Mono',monospace;color:var(--ink-soft);background:var(--card)}
+.hero h1{font-size:clamp(2.05rem,10.2vw,4.5rem);margin:16px 0 0}
+.hero h1 em{font-style:normal;color:var(--ox)}
+.hero-lead{margin-top:16px;color:var(--ink-soft);font-size:16.5px;max-width:46ch}
+.hero-lead b{color:var(--ink);font-weight:600}
+.cta-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:52px;padding:12px 12px;border-radius:12px;
+  min-width:0;white-space:nowrap;overflow:hidden;
+  font-family:'Gabarito',sans-serif;font-weight:600;font-size:15px;transition:transform .16s ease,background .16s ease,color .16s ease;text-align:center}
+.btn svg{width:16px;height:16px;flex:0 0 16px}
+.btn-solid{background:var(--ox);color:#fff;box-shadow:0 10px 24px -14px rgba(122,31,43,.85)}
+.btn-solid:hover{background:var(--ox-deep);transform:translateY(-1px)}
+.btn-ghost{border:1px solid var(--line-strong);color:var(--ink);background:transparent}
+.btn-ghost:hover{background:var(--ink);color:var(--paper);transform:translateY(-1px)}
+.hero-rate{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:13.5px;color:var(--ink-soft);flex-wrap:wrap}
+.stars{display:inline-flex;gap:2px;color:var(--sign)}
+.stars svg{width:14px;height:14px}
+.hero-rate b{color:var(--ink);font-weight:700}
+
+.hero-fig{position:relative;margin:0}
+.hero-frame{position:relative;aspect-ratio:3/4;border-radius:var(--r);overflow:hidden;background:var(--ink)}
+.hero-frame img{width:100%;height:100%;object-fit:cover}
+.hero-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,24,27,.05) 0%,rgba(20,24,27,.28) 62%,rgba(20,24,27,.72) 100%)}
+.stamp{position:absolute;top:14px;right:14px;width:72px;height:72px;border-radius:50%;border:1.5px solid rgba(242,238,231,.85);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;background:rgba(122,31,43,.82);
+  backdrop-filter:blur(3px);z-index:2}
+.stamp b{font-family:'Gabarito',sans-serif;font-size:20px;line-height:1}
+.stamp span{font-family:'Martian Mono',monospace;font-size:8px;letter-spacing:.1em;margin-top:3px;text-transform:uppercase}
+.hero-plate{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;color:#fff;display:flex;align-items:flex-end;
+  justify-content:space-between;gap:12px;z-index:2}
+.hero-plate .mono{color:rgba(255,255,255,.72)}
+.hero-plate strong{display:block;font-family:'Gabarito',sans-serif;font-size:15px;font-weight:600;margin-top:3px}
+
+/* ── spec strip ─────────────────────────────────────── */
+.spec{margin-top:26px;border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line-strong)}
+.spec-grid{display:grid;grid-template-columns:1fr 1fr}
+.spec-item{padding:14px 0;border-bottom:1px solid var(--line)}
+.spec-item:nth-child(odd){padding-right:14px;border-right:1px solid var(--line)}
+.spec-item:nth-child(even){padding-left:14px}
+.spec-item:nth-last-child(-n+2){border-bottom:0}
+.spec-item dt{color:var(--ink-mute);margin-bottom:4px}
+.spec-item dd{margin:0;font-family:'Gabarito',sans-serif;font-weight:600;font-size:15.5px;line-height:1.2}
+.spec-item dd small{display:block;font-family:'Instrument Sans',sans-serif;font-weight:400;font-size:12px;color:var(--ink-mute);margin-top:3px}
+
+/* ── section shells ─────────────────────────────────── */
+.sec{padding:46px 0 0}
+.sec-head{display:flex;flex-direction:column;gap:10px;margin-bottom:22px}
+.sec-head h2{font-size:clamp(1.75rem,6.4vw,2.7rem)}
+.sec-head p{color:var(--ink-soft);font-size:15px;max-width:52ch}
+.sec-num{color:var(--ox);font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.16em}
+
+/* ── services: ведомость ────────────────────────────── */
+.sheet{border-top:1px solid var(--line-strong)}
+.srv{display:grid;grid-template-columns:44px 1fr;gap:6px 12px;padding:18px 0;border-bottom:1px solid var(--line);position:relative}
+.srv:hover .srv-title{color:var(--ox)}
+.srv-num{font-family:'Martian Mono',monospace;font-size:12px;color:var(--ox);padding-top:5px;letter-spacing:.06em}
+.srv-title{font-family:'Gabarito',sans-serif;font-weight:600;font-size:19px;line-height:1.2;transition:color .16s ease}
+.srv-note{grid-column:2;color:var(--ink-soft);font-size:15px;margin-top:6px;max-width:60ch}
+.srv-tags{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-family:'Martian Mono',monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);
+  border:1px solid var(--line-strong);border-radius:999px;padding:4px 9px}
+
+/* ── steps ──────────────────────────────────────────── */
+.steps{display:grid;gap:0;border-left:1px dashed var(--line-strong);margin-left:9px}
+.step{position:relative;padding:0 0 24px 26px}
+.step:last-child{padding-bottom:0}
+.step::before{content:"";position:absolute;left:-6px;top:4px;width:11px;height:11px;border-radius:50%;background:var(--paper);border:2px solid var(--ox)}
+.step h3{font-size:17.5px;font-weight:600}
+.step p{color:var(--ink-soft);font-size:14.6px;margin-top:5px}
+.step .mono{color:var(--ink-mute);display:block;margin-bottom:5px}
+
+/* ── gallery ────────────────────────────────────────── */
+.gal{display:grid;gap:12px;grid-template-columns:1fr}
+.gal figure{margin:0;position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--paper-2)}
+.gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;left:12px;bottom:12px;background:rgba(20,24,27,.82);color:#fff;padding:6px 10px;border-radius:6px;
+  font-family:'Martian Mono',monospace;font-size:9.5px;letter-spacing:.09em;text-transform:uppercase}
+
+/* ── reviews ────────────────────────────────────────── */
+.rev-grid{display:grid;gap:12px}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.rev p{font-size:15.4px;color:var(--ink);line-height:1.55}
+.rev meta{display:flex;align-items:center;gap:8px;margin-top:13px;color:var(--ink-mute);font-family:'Martian Mono',monospace;
+  font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;flex-wrap:wrap}
+.rev meta::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ox);flex:0 0 6px}
+
+/* ── contacts ───────────────────────────────────────── */
+.contacts{margin-top:46px;background:var(--ink);color:var(--paper);padding:34px 0 30px}
+.contacts .eyebrow{color:var(--sign)}
+.contacts .eyebrow::before{background:var(--sign)}
+.contacts h2{font-size:clamp(1.7rem,6vw,2.6rem);color:#fff;margin-top:12px}
+.con-grid{display:grid;gap:26px;margin-top:22px}
+.con-phone{font-family:'Gabarito',sans-serif;font-weight:700;font-size:clamp(1.6rem,7.4vw,2.2rem);letter-spacing:-.01em;color:#fff;display:inline-block;margin-bottom:6px}
+.con-note{color:rgba(242,238,231,.62);font-size:14px}
+.con-cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.con-cta .btn-solid{background:var(--sign);color:var(--ink);box-shadow:none}
+.con-cta .btn-solid:hover{background:#f0c25a}
+.con-cta .btn-ghost{border-color:rgba(242,238,231,.4);color:var(--paper)}
+.con-cta .btn-ghost:hover{background:var(--paper);color:var(--ink)}
+.hours{width:100%;border-collapse:collapse;font-size:14px}
+.hours td{padding:6px 0;border-bottom:1px solid rgba(242,238,231,.14);color:rgba(242,238,231,.82)}
+.hours td:last-child{text-align:right;font-variant-numeric:tabular-nums;color:#fff}
+.hours tr:last-child td{border-bottom:0}
+.con-label{color:rgba(242,238,231,.5);margin-bottom:8px;display:block}
+.con-addr{font-size:15.5px;line-height:1.5}
+.con-addr span{display:block;color:rgba(242,238,231,.6);font-size:13px;margin-top:3px}
+.map-box{margin-top:22px;border-radius:var(--r);overflow:hidden;border:1px solid rgba(242,238,231,.18);height:290px;background:#262b2f}
+#map{width:100%;height:100%}
+.map-link{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font-size:13.5px;color:var(--sign);font-weight:600;min-height:44px}
+
+/* ── footer ─────────────────────────────────────────── */
+.foot{padding:24px 0 96px;border-top:1px solid var(--line);margin-top:0;background:var(--paper)}
+.foot-in{display:flex;flex-direction:column;gap:8px;color:var(--ink-mute);font-size:12.5px}
+.foot-in a{color:var(--ink);font-weight:600}
+.foot-in a:hover{color:var(--ox)}
+
+/* ── sticky ─────────────────────────────────────────── */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(20,24,27,.97);border-top:1px solid rgba(242,238,231,.16);
+  padding:9px 12px calc(9px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:9px;
+  transform:translateY(115%);transition:transform .28s cubic-bezier(.22,.8,.3,1)}
+.sticky.on{transform:none}
+.sticky .btn{min-height:47px;font-size:14.5px;border-radius:10px}
+.sticky .btn-solid{background:var(--sign);color:var(--ink);box-shadow:none}
+.sticky .btn-ghost{border-color:rgba(242,238,231,.36);color:var(--paper)}
+
+.reveal{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .5s ease,transform .5s ease}
+.js .reveal.in{opacity:1;transform:none}
+
+/* ── tablet / desktop ───────────────────────────────── */
+@media (min-width:560px){
+  .brand-sub{display:block}
+  .mono-mark{width:42px;height:42px;flex-basis:42px;font-size:18px}
+}
+@media (min-width:720px){
+  .top-status{display:inline-flex}
+  .spec-grid{grid-template-columns:repeat(4,1fr)}
+  .spec-item{padding:16px 18px;border-bottom:0;border-right:1px solid var(--line)}
+  .spec-item:first-child{padding-left:0}
+  .spec-item:last-child{border-right:0}
+  .spec-item:nth-child(even){padding-left:18px}
+  .srv{grid-template-columns:52px 1fr auto;align-items:start}
+  .srv-tags{grid-column:3;grid-row:1 / span 2;margin-top:4px;justify-content:flex-end;max-width:220px}
+  .steps{grid-template-columns:repeat(3,1fr);border-left:0;border-top:1px dashed var(--line-strong);margin:0;padding-top:26px;gap:24px}
+  .step{padding:0}
+  .step::before{left:0;top:-32px}
+  .gal{grid-template-columns:repeat(3,1fr)}
+  .rev-grid{grid-template-columns:repeat(3,1fr)}
+  .foot-in{flex-direction:row;justify-content:space-between;align-items:center}
+}
+@media (min-width:900px){
+  .hero{padding:40px 0 6px}
+  .hero-grid{grid-template-columns:1.02fr .98fr;gap:44px;align-items:center}
+  .hero-frame{aspect-ratio:4/5}
+  .hero-frame img{object-position:center 42%}
+  .con-grid{grid-template-columns:1.1fr .9fr;gap:40px}
+  .contacts{padding:52px 0 46px}
+  .sec{padding-top:64px}
+  .map-box{height:330px}
+}
+@media (min-width:1100px){
+  .hero-grid{gap:60px}
+}
+
+/* кнопки в группе — равной ширины: правило последнее, чтобы медиазапросы не перебили */
+.cta-row,.con-cta,.sticky{grid-template-columns:1fr 1fr}
+.cta-row>*,.con-cta>*,.sticky>*{min-width:0}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutoRepair", "name": "Plato service", "description": "Автосервис в микрорайоне Сайран: автоэлектрика, компьютерная диагностика, сигнализации, климат и автозвук.", "url": "https://pro100site.github.io/plato-service/", "telephone": "+77006607829", "image": "https://pro100site.github.io/plato-service/img/og-cover.jpg", "address": {"@type": "PostalAddress", "streetAddress": "Микрорайон Сайран, 17", "addressLocality": "Алматы", "addressRegion": "Ауэзовский район", "postalCode": "050062", "addressCountry": "KZ"}, "geo": {"@type": "GeoCoordinates", "latitude": 43.237279, "longitude": 76.864936}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "09:00", "closes": "20:00"}], "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.8", "reviewCount": 22}}</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top" aria-label="Plato service — на главную">
+      <span class="mono-mark">PS</span>
+      <span class="brand-txt">
+        <span class="brand-name">Plato service</span>
+        <span class="brand-sub">автоэлектрика и диагностика</span>
+      </span>
+    </a>
+    <span class="top-status"><i class="dot-live"></i>Открыто до 20:00</span>
+    <a class="top-phone" href="tel:+77006607829"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.1 2.2 2.9 4 5.1 5.1l1.7-1.7c.2-.2.5-.3.8-.2 1 .3 2 .5 3.1.5.4 0 .7.3.7.7v2.7c0 .4-.3.7-.7.7C10.1 18.6 5.4 13.9 5.4 8.1c0-.4.3-.7.7-.7h2.7c.4 0 .7.3.7.7 0 1 .2 2.1.5 3.1.1.3 0 .6-.2.8l-1.2 1.1z"/></svg><span>+7 700 660 78 29</span></a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="hero-chip">Сайран · Ауэзовский район</span>
+        <h1>Автоэлектрика,<br>которую не<br><em>переделывают</em></h1>
+        <p class="hero-lead">Сервис в микрорайоне Сайран: компьютерная диагностика, автосигнализации, климатические системы и автозвук. <b>Мастер находит причину</b> и называет цену до работ.</p>
+        <div class="cta-row">
+          <a class="btn btn-solid" href="https://wa.me/77006607829?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20Plato%20service." target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.4.2-.7.1-.3-.2-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.6.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .2.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.2-1.3c1.4.7 3 1.1 4.8 1.1 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.1 8.1 0 013.8 12c0-4.5 3.7-8.2 8.2-8.2s8.2 3.7 8.2 8.2-3.7 8.2-8.2 8.2z"/></svg>Написать</a>
+          <a class="btn btn-ghost" href="tel:+77006607829"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.1 2.2 2.9 4 5.1 5.1l1.7-1.7c.2-.2.5-.3.8-.2 1 .3 2 .5 3.1.5.4 0 .7.3.7.7v2.7c0 .4-.3.7-.7.7C10.1 18.6 5.4 13.9 5.4 8.1c0-.4.3-.7.7-.7h2.7c.4 0 .7.3.7.7 0 1 .2 2.1.5 3.1.1.3 0 .6-.2.8l-1.2 1.1z"/></svg>Позвонить</a>
+        </div>
+        <div class="hero-rate">
+          <span class="stars"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5 6.1 20.6l1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5 6.1 20.6l1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5 6.1 20.6l1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5 6.1 20.6l1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5 6.1 20.6l1.2-6.5L2.5 9.5l6.6-.9z"/></svg></span>
+          <span><b>4,8</b> в 2ГИС · 22 оценки</span>
+        </div>
+      </div>
+      <figure class="hero-fig">
+        <div class="hero-frame">
+          <img src="img/hero.jpg" alt="Открытый моторный отсек автомобиля с подключёнными диагностическими проводами" width="864" height="1152" fetchpriority="high">
+          <div class="stamp"><b>4,8</b><span>2ГИС</span></div>
+          <div class="hero-plate">
+            <div><span class="mono">Адрес</span><strong>Микрорайон Сайран, 17</strong></div>
+            <div style="text-align:right"><span class="mono">Режим</span><strong>09:00–20:00</strong></div>
+          </div>
+        </div>
+      </figure>
+    </div>
+
+    <div class="wrap">
+      <dl class="spec">
+        <div class="spec-grid">
+          <div class="spec-item"><dt class="mono">Рейтинг 2ГИС</dt><dd>4,8 <small>22 оценки</small></dd></div>
+          <div class="spec-item"><dt class="mono">Часы</dt><dd>Ежедневно <small>09:00 – 20:00, без выходных</small></dd></div>
+          <div class="spec-item"><dt class="mono">Адрес</dt><dd>Сайран, 17 <small>Ауэзовский район, Алматы</small></dd></div>
+          <div class="spec-item"><dt class="mono">Связь</dt><dd>WhatsApp <small>и звонок на +7 700 660 78 29</small></dd></div>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec" id="uslugi">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">01 / ведомость работ</span>
+        <h2>Четыре направления</h2>
+        <p>Только то, что заявлено в карточке сервиса: диагностика электроники, сигнализации, климат и звук.</p>
+      </div>
+      <div class="sheet">
+      <div class="srv reveal">
+        <span class="srv-num">01</span>
+        <h3 class="srv-title">Компьютерная диагностика</h3>
+        <p class="srv-note">Считываем ошибки и проверяем электронные блоки — чтобы найти причину, а не менять узлы наугад.</p>
+        <div class="srv-tags"><span class="tag">диагностика</span><span class="tag">электрика</span></div>
+      </div>
+      <div class="srv reveal">
+        <span class="srv-num">02</span>
+        <h3 class="srv-title">Автосигнализации</h3>
+        <p class="srv-note">Установка, настройка и ремонт автомобильных сигнализаций.</p>
+        <div class="srv-tags"><span class="tag">установка</span><span class="tag">ремонт</span></div>
+      </div>
+      <div class="srv reveal">
+        <span class="srv-num">03</span>
+        <h3 class="srv-title">Климатические системы</h3>
+        <p class="srv-note">Обслуживание кондиционера и отопителя автомобиля.</p>
+        <div class="srv-tags"><span class="tag">кондиционер</span><span class="tag">отопитель</span></div>
+      </div>
+      <div class="srv reveal">
+        <span class="srv-num">04</span>
+        <h3 class="srv-title">Автозвук</h3>
+        <p class="srv-note">Подбор, установка и настройка аудиосистемы в автомобиле.</p>
+        <div class="srv-tags"><span class="tag">подбор</span><span class="tag">установка</span></div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="poryadok">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">02 / порядок</span>
+        <h2>Как проходит визит</h2>
+      </div>
+      <div class="steps">
+      <div class="step reveal">
+        <span class="mono">01</span>
+        <h3>Пишете в WhatsApp</h3>
+        <p>Коротко опишите симптом и модель авто — подскажем, с чего начать.</p>
+      </div>
+      <div class="step reveal">
+        <span class="mono">02</span>
+        <h3>Приезжаете в Сайран</h3>
+        <p>Работаем ежедневно с 09:00 до 20:00, адрес — микрорайон Сайран, 17.</p>
+      </div>
+      <div class="step reveal">
+        <span class="mono">03</span>
+        <h3>Диагностика и работы</h3>
+        <p>Мастер находит причину и только потом называет объём работ и цену.</p>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="raboty">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">03 / бокс</span>
+        <h2>Где и на чём работаем</h2>
+      </div>
+      <div class="gal">
+      <figure class="reveal"><img src="img/wiring.jpg" alt="Жгут проводки с разъёмами на верстаке" width="1152" height="864" loading="lazy"><figcaption>Жгуты, разъёмы, изоляция</figcaption></figure>
+      <figure class="reveal"><img src="img/lift.jpg" alt="Автомобиль на подъёмнике в боксе" width="1152" height="864" loading="lazy"><figcaption>Смотровая зона в боксе</figcaption></figure>
+      <figure class="reveal"><img src="img/light.jpg" alt="Крупный план фары с включённой LED-лентой" width="1152" height="864" loading="lazy"><figcaption>ДХО и оптика</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="otzyvy">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">04 / отзывы 2ГИС</span>
+        <h2>Что пишут клиенты</h2>
+        <p>4,8 из 5 по 22 оценки в 2ГИС. Ниже — три отзыва с подтверждённым посещением.</p>
+      </div>
+      <div class="rev-grid">
+      <blockquote class="rev reveal"><p>«Обратился со своей проблемой — троящий двигатель. Выслушали и предварительно поставили диагноз по телефону, ещё до сканирования ошибок. Компьютерная диагностика подтвердила: устранили в день обращения. Цены адекватные, буду обращаться ещё.»</p><meta>31.10.2026 · посещение подтверждено</meta></blockquote>
+      <blockquote class="rev reveal"><p>«Сделали всё качественно в кратчайшие сроки, по приемлемой цене. Почистили форсунки, провели комплексное ТО.»</p><meta>19.10.2026 · посещение подтверждено</meta></blockquote>
+      <blockquote class="rev reveal"><p>«Ребята очень чётко и быстро сделали, со скидкой. Мастер как компьютер — всё видит и сразу говорит, что к чему.»</p><meta>11.11.2026 · посещение подтверждено</meta></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="contacts" id="kontakty">
+    <div class="wrap">
+      <span class="eyebrow mono">Связаться</span>
+      <h2>Записаться в Сайран</h2>
+      <div class="con-grid">
+        <div>
+          <a class="con-phone" href="tel:+77006607829">+7 700 660 78 29</a>
+          <p class="con-note">Звонок или сообщение в WhatsApp — расскажите симптом, подскажем, когда приехать.</p>
+          <div class="con-cta">
+            <a class="btn btn-solid" href="https://wa.me/77006607829?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20Plato%20service." target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.4.2-.7.1-.3-.2-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.6.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .2.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.2-1.3c1.4.7 3 1.1 4.8 1.1 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.1 8.1 0 013.8 12c0-4.5 3.7-8.2 8.2-8.2s8.2 3.7 8.2 8.2-3.7 8.2-8.2 8.2z"/></svg>WhatsApp</a>
+            <a class="btn btn-ghost" href="tel:+77006607829"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.1 2.2 2.9 4 5.1 5.1l1.7-1.7c.2-.2.5-.3.8-.2 1 .3 2 .5 3.1.5.4 0 .7.3.7.7v2.7c0 .4-.3.7-.7.7C10.1 18.6 5.4 13.9 5.4 8.1c0-.4.3-.7.7-.7h2.7c.4 0 .7.3.7.7 0 1 .2 2.1.5 3.1.1.3 0 .6-.2.8l-1.2 1.1z"/></svg>Позвонить</a>
+          </div>
+          <div style="margin-top:22px">
+            <span class="con-label mono">Адрес</span>
+            <p class="con-addr">Микрорайон Сайран, 17<span>Ауэзовский район, Алматы, 050062</span></p>
+          </div>
+          <a class="map-link" href="https://2gis.kz/almaty/firm/70000001080629929" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>Открыть в 2ГИС</a>
+        </div>
+        <div>
+          <span class="con-label mono">Режим работы</span>
+          <table class="hours">
+<tr><td>Понедельник</td><td>09:00–20:00</td></tr>
+<tr><td>Вторник</td><td>09:00–20:00</td></tr>
+<tr><td>Среда</td><td>09:00–20:00</td></tr>
+<tr><td>Четверг</td><td>09:00–20:00</td></tr>
+<tr><td>Пятница</td><td>09:00–20:00</td></tr>
+<tr><td>Суббота</td><td>09:00–20:00</td></tr>
+<tr><td>Воскресенье</td><td>09:00–20:00</td></tr>
+          </table>
+          <div class="map-box"><div id="map"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>Plato service · Микрорайон Сайран, 17 · Алматы</span>
+    <span>Сайт сделан бесплатно · <a href="https://fntai.org" target="_blank" rel="noopener">FNT AI</a></span>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky">
+  <a class="btn btn-ghost" href="tel:+77006607829"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.1 2.2 2.9 4 5.1 5.1l1.7-1.7c.2-.2.5-.3.8-.2 1 .3 2 .5 3.1.5.4 0 .7.3.7.7v2.7c0 .4-.3.7-.7.7C10.1 18.6 5.4 13.9 5.4 8.1c0-.4.3-.7.7-.7h2.7c.4 0 .7.3.7.7 0 1 .2 2.1.5 3.1.1.3 0 .6-.2.8l-1.2 1.1z"/></svg>Позвонить</a>
+  <a class="btn btn-solid" href="https://wa.me/77006607829?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20Plato%20service." target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.4.2-.7.1-.3-.2-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.6.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .2.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.2-1.3c1.4.7 3 1.1 4.8 1.1 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.1 8.1 0 013.8 12c0-4.5 3.7-8.2 8.2-8.2s8.2 3.7 8.2 8.2-3.7 8.2-8.2 8.2z"/></svg>WhatsApp</a>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+  var sticky = document.getElementById('sticky');
+  function onScroll(){
+    if (window.scrollY > window.innerHeight * 0.7) sticky.classList.add('on');
+    else sticky.classList.remove('on');
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(el){ io.observe(el); });
+    setTimeout(function(){ els.forEach(function(el){ el.classList.add('in'); }); }, 1600);
+  } else {
+    els.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var mapEl = document.getElementById('map');
+  if (mapEl && window.L) {
+    var map = L.map(mapEl, {scrollWheelZoom:false}).setView([43.237279, 76.864936], 16);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© OpenStreetMap'}).addTo(map);
+    L.circleMarker([43.237279, 76.864936], {radius:9, color:'#7A1F2B', weight:3, fillColor:'#E8B33A', fillOpacity:1}).addTo(map)
+      .bindPopup('Plato service<br>Микрорайон Сайран, 17');
+    setTimeout(function(){ map.invalidateSize(); }, 400);
+    window.addEventListener('resize', function(){ map.invalidateSize(); });
+  }
+})();
+</script>
+</body>
+</html>
